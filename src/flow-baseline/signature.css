@@ -1,0 +1,88 @@
+.signature{--pad:6.3vw}
+.signature header{height:104px}
+.signature nav{gap:clamp(28px,3.3vw,72px)}
+.signature .top{padding:0 22px;min-height:46px}
+.journey{--travel:142svh;position:relative;background:linear-gradient(165deg,white,#f5f7fa 41%,#fff 78%);isolation:isolate}
+.viewport{height:100svh;position:sticky;top:0;margin-bottom:-100svh;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at var(--light,78%) 63%,#dce8ff,transparent 54%)}
+.viewport canvas{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:83% 6% 6% 55%;background:radial-gradient(ellipse,#5f7bbb54,transparent 67%);filter:blur(12px)}
+.signature .hero{background:none;height:100svh;min-height:630px;padding-block:105px 52px}
+.signature h1{font-size:clamp(60px,6.45vw,142px);line-height:1.035;letter-spacing:-.057em;margin:0 0 32px}
+.signature h1 em{display:block}
+.signature .pitch p{max-width:23.5em;line-height:1.48}
+.signature .primary{min-height:56px;padding-inline:23px;gap:15px}
+.signature .actions{gap:28px}
+.signature #servicios{display:block;position:relative;background:none;padding:34svh var(--pad) 6svh;min-height:100svh}
+.signature .hero{margin-bottom:calc(var(--travel) - 100svh)}
+.catalog{display:grid;grid-template-columns:64% 32%;align-items:center;justify-content:space-between}
+.catalog h2{font-size:17px;font-weight:500;letter-spacing:0;margin:0 0 4vh;color:#42526c}
+.options{display:flex;flex-direction:column;align-items:flex-start}
+.options button{font-size:min(4.3vw,7.5svh);letter-spacing:-.043em;font-weight:500;line-height:1.21;color:#687385;position:relative;text-align:left;transition:color .32s,transform .48s}
+.options button[aria-pressed=true]{color:#111318;transform:translateX(.8em)}
+.options button:before{content:'→';position:absolute;right:100%;color:#304ffe;opacity:0;font-size:.75em;padding-right:.12em}
+.options button[aria-pressed=true]:before{opacity:1}
+.explanation{padding-top:5vh}
+.explanation p{color:var(--ink);font-size:clamp(20px,1.85vw,34px);line-height:1.34;min-height:6.7em}
+.explanation button{color:#233fe6;border-bottom:1px solid;margin-top:18px}
+.stream{position:absolute;inset:0 0 68%;overflow:hidden}
+.stream svg{width:100%;height:100%}
+.enhanced :is(.stage,.stream){visibility:hidden}
+.signature .stage{width:min(50vw,90svh)}
+.signature :is(#proceso,#contacto) h2{letter-spacing:-.045em}
+.signature :is(#proceso,#contacto) em{color:inherit}
+.signature small:before{display:none}
+@media(max-width:930px){
+.signature header{height:75px}
+.journey{--travel:117svh}
+.signature .hero{padding:109px var(--pad) 0;min-height:670px}
+.signature .headline,.signature .pitch{width:100%}
+.signature h1{font-size:min(11.7vw,8.4svh);margin-bottom:20px}
+.signature .actions{gap:16px}
+.signature .primary{padding-inline:13px;gap:7px;min-height:50px}
+.signature .stage{width:min(97vw,48svh)}
+.shade{inset:92% 19% 0}
+.signature #servicios{padding-top:29svh}
+.catalog{display:block}
+.catalog h2{margin-bottom:2svh;font-size:15px}
+.options button{font-size:min(7.65vw,4.5svh);min-height:max(46px,6.1svh)}
+.explanation{padding-top:3svh}
+.explanation p{font-size:clamp(18px,4.9vw,23px);min-height:5.4em}
+.explanation button{margin-top:6px}
+.stream{inset:0 -38% 72%}
+}
+@media(max-width:380px){.signature .actions{gap:11px}.signature .primary{padding-inline:10px}}
+.journey.static{--travel:100svh}
+.journey:not(.enhanced) .viewport{position:absolute;inset:0 0 auto}
+.signature .options button[aria-pressed=true]{transform:translateX(1em)}
+.signature .options button:before{padding-right:.26em}
+.signature .hero{min-height:0}
+.signature .offer{width:100%}
+@media(max-width:930px){
+.signature .offer{width:100%}
+.signature #servicios{padding-top:30svh}
+.signature .hero{padding-top:clamp(84px,12svh,115px)}
+.signature .actions{gap:13px}
+}
+@media(max-height:665px) and (max-width:930px){
+.signature .hero{padding-top:77px}
+.signature h1{font-size:min(10vw,7svh);margin-bottom:13px}
+.signature .pitch p{font-size:16px}
+.signature .actions{margin-top:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+.signature .hero{min-height:560px}
+.signature .offer{width:52%}
+.signature .headline,.signature .pitch{width:100%}
+.signature .hero{align-items:flex-start}
+.signature .stage{position:absolute;right:0;top:18%;width:41vw}
+}
+@media(prefers-reduced-motion:reduce){
+.signature .options button{transition:none}
+}
+
+@media(prefers-reduced-motion:reduce){.journey{--travel:100svh}}
+@media(min-width:600px) and (max-width:930px) and (orientation:portrait){
+.signature .hero{padding-top:10svh}
+.signature h1{font-size:8.2vw}
+}
+.signature .offer:has(:focus-visible){opacity:1!important;transform:none!important}

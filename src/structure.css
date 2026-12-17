@@ -1,0 +1,76 @@
+/* STRUCTURE · Cómo trabajamos. The sculpture lives in the shared canvas; this is the page around it. */
+.spatial .journey{background-size:100% var(--chapter,calc(var(--travel) + 100svh));background-repeat:no-repeat;background-color:#fff}
+/* The camera stays with the journey until the process section reaches the top. */
+.spatial .journey:not(.static) .track{height:auto;bottom:0}
+.spatial .viewport{background:radial-gradient(ellipse at calc(var(--light,78%) + var(--sx,0px)*2) calc(var(--light-y,63%) + var(--sy,0px)*2),#dce8ff,transparent 54%)}
+
+.signature #proceso{position:relative;min-height:100svh;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:none}
+.method{grid-column:2;width:min(100%,37rem);padding:10svh 0 7svh 1.5vw}
+.forge-hit{position:absolute;inset:0 50% 0 0;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-tap-highlight-color:transparent}
+.forge-hit:active{cursor:grabbing}
+.journey:not(.enhanced) .forge-hit{display:none}
+.monolith{position:absolute;left:calc(var(--pad) + 2vw);top:50%;width:min(38vw,70svh);aspect-ratio:520/600;translate:0 -50%;pointer-events:none}
+.monolith svg{width:100%;height:100%;overflow:visible}
+.enhanced .monolith{visibility:hidden}
+.monolith .slab{transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.monolith .slab.active{transform:translateX(26px)}
+
+.signature #proceso small{color:#42526c;font-size:17px}
+.signature #proceso h2{font-size:clamp(42px,4.15vw,80px);line-height:1.02;letter-spacing:-.052em;margin:2.2svh 0 4.6svh;max-width:11em;font-weight:700}
+.signature #proceso h2 em{display:block;font-weight:400;color:#4b5568;letter-spacing:-.048em}
+.stages{list-style:none;margin:0;padding:0;display:block}
+.stages li{position:relative;flex:none;border-top:1px solid #e1e6ed;padding:0}
+.stages li:last-child{border-bottom:1px solid #e1e6ed}
+.stages li:before{content:'';position:absolute;left:0;top:-1px;width:100%;height:1px;background:#111318;transform:scaleX(0);transform-origin:left;transition:transform .62s cubic-bezier(.2,.75,.25,1)}
+.stages li:has([aria-pressed=true]):before{transform:none}
+.stages h3{margin:0;font:inherit;letter-spacing:inherit}
+.stages button{width:100%;justify-content:flex-start;gap:0;min-height:clamp(50px,6.5svh,68px);font-size:clamp(20px,1.62vw,30px);letter-spacing:-.03em;font-weight:500;color:#566074;white-space:normal;text-align:left;transition:color .3s}
+.stages button:hover{color:#111318}
+.stages .num{font:500 13px Satoshi,Arial,sans-serif;letter-spacing:.06em;width:3.6rem;flex:none;color:#566074;font-variant-numeric:tabular-nums}
+.stages .name{font:inherit}
+.stages button[aria-pressed=true]{color:#111318}
+.stages button[aria-pressed=true] .num{color:#304ffe}
+.stages button:focus-visible{outline-offset:2px;border-radius:4px}
+.notes{min-height:5.6em;padding:3.2svh 0 0 3.6rem;font-size:clamp(18px,1.36vw,24px)}
+.notes p{font-size:inherit;color:#111318;line-height:1.42;letter-spacing:-.018em;max-width:24em}
+.notes .label{display:none}
+/* Spatial parallax moves the painted type, never the stage buttons. */
+.spatial #proceso :is(small,h2){translate:clamp(-2vw,var(--sx,0px),3vw) clamp(-2.4svh,var(--sy,0px),2.4svh)}
+.spatial #proceso .notes p{translate:clamp(-1.4vw,calc(var(--sx,0px)*.55),1.8vw) clamp(-12px,calc(var(--sy,0px)*.55),12px)}
+@media(prefers-reduced-motion:no-preference){
+ .kinetic .notes p:not([hidden]){animation:arrive .42s cubic-bezier(.2,.75,.25,1)}
+}
+@media(max-width:1180px) and (min-width:931px){
+ .method{padding-left:0}
+ .stages .num{width:2.8rem}.notes{padding-left:2.8rem}
+}
+/* Portrait: sculpture above, one stage at a time beneath it, numerals as touch targets. */
+@media(max-width:930px) and (min-height:521px){
+ .signature #proceso{display:block;padding:0 var(--pad) 30px}
+ .forge-hit{inset:0 0 auto;height:45svh}
+ .method{width:100%;padding:46svh 0 0}
+ .monolith{left:50%;top:4svh;width:min(74vw,37svh);translate:-50% 0}
+ .signature #proceso small{font-size:14px}
+ .signature #proceso h2{font-size:clamp(30px,8.3vw,52px);margin:8px 0 18px}
+ .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .stages li{display:contents}
+ .stages li:before{display:none}
+ .stages h3{grid-row:1}
+ .stages button{justify-content:center;min-height:52px;border-bottom:1px solid #e1e6ed;transition:color .3s,box-shadow .3s}
+ .stages button[aria-pressed=true]{box-shadow:inset 0 -2px #111318}
+ .stages .num{width:auto;font-size:15px;letter-spacing:.04em}
+ .stages .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .notes{padding:18px 0 0;font-size:17px;min-height:7.6em}
+ .notes p{color:#3c4657}
+ .notes .label{display:block;font:700 clamp(22px,6vw,30px)/1.15 Satoshi,Arial,sans-serif;letter-spacing:-.035em;color:#111318;margin-bottom:8px}
+ .spatial #proceso :is(small,h2){translate:clamp(-.75vw,var(--sx,0px),2vw) clamp(-10px,var(--sy,0px),10px)}
+}
+@media(min-width:600px) and (max-width:930px) and (orientation:portrait){
+ .monolith{width:min(60vw,36svh)}
+ .signature #proceso h2{font-size:6.4vw}
+ .notes{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .monolith .slab,.stages li:before,.stages button{transition:none}
+}
+.notes .label .num{display:none}

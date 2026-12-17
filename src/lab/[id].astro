@@ -1,0 +1,37 @@
+---
+import '../style.css'
+import Trace from '../Trace.astro'
+import Art from '../Art.astro'
+import {concepts,email,services,processSteps} from '../content'
+export function getStaticPaths(){return Object.keys(concepts).map(id=>({params:{id}}))}
+const id=Astro.params.id as keyof typeof concepts
+const [title,accent]=concepts[id]
+---
+<html lang="es-AR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>asystems · Diseño web y software a medida</title></head>
+<body class={id} id="inicio">
+<header><a href="/lab/" aria-label="asystems, comparar propuestas"><b>asystems</b></a>
+<nav id="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
+<button class="open top">Hablemos de tu proyecto ↗</button>
+<button id="toggle" aria-controls="links" aria-expanded="false">Menú <i></i></button></header>
+<main>
+<section class="hero">
+<div class="stage" aria-hidden="true"><Art id={id}/></div>
+<div class="headline"><small>Estudio de software en Argentina</small>
+<h1>{title} <em>{accent}</em></h1></div>
+<div class="pitch"><p>Diseñamos y desarrollamos sitios web, software a medida y automatizaciones para que tu negocio crezca.</p>
+<div class="actions"><button class="open primary">Hablemos de tu proyecto <span>↗</span></button><a href="#servicios">Explorar servicios <span>↓</span></a></div></div>
+</section>
+<section class="intro">{id==="flow"&&<Trace id={id}/>}<small>El estudio</small><h2>La tecnología tiene sentido cuando <em>te hace la vida más simple.</em></h2><p>En asystems empezamos por escuchar. Queremos entender qué te quita tiempo y qué necesitan tus clientes para diseñar algo que les sirva a ambos.</p></section>
+<section id="servicios"><div class="lead"><small>Servicios</small><h2>Lo que podemos <em>hacer por vos.</em></h2>
+<div class="motif" aria-hidden="true">{Array.from({length:12},(_,i)=><i style={'--i:'+i}></i>)}</div></div>
+<div class="list">{services.map(([name,desc],i)=><details open={i===0} name="service"><summary><sup>0{i+1}</sup>{name}</summary><p>{desc}</p></details>)}</div></section>
+<section id="proceso"><small>Cómo trabajamos</small><h2>De la primera charla <em>al lanzamiento.</em></h2>
+{id==='bloom'&&<div class="steps"><button aria-label="Paso anterior">←</button><output aria-live="polite">01 / 05</output><button aria-label="Paso siguiente">→</button></div>}<ol>{processSteps.map(([name,desc])=><li><h3>{name}</h3><p>{desc}</p></li>)}</ol></section>
+<section id="contacto"><Trace id={id}/><small>Contacto</small><h2>Construyamos algo <em>juntos.</em></h2><button class="open primary">Hablemos de tu proyecto <span>↗</span></button></section>
+</main>
+<footer><a href="/lab/"><b>asystems</b></a><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-labelledby="title"><button aria-label="Cerrar" id="close">×</button><h3 id="title">Contanos tu idea</h3><label>Personalizá tu consulta<textarea rows="5">Hola, asystems. Me dedico a … y quiero mejorar … ¿Podemos conversar sobre mi proyecto?</textarea></label>
+<button id="copy" class="primary">Copiar consulta</button>{email&&<a id="mail" href={'mailto:'+email}>Abrir correo ↗</a>}<aside role="status">Podés pegar el texto en tu respuesta al correo que recibiste.</aside></dialog>
+<script src="../studio.ts"></script>
+</body></html>

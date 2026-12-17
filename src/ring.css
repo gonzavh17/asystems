@@ -1,0 +1,22 @@
+/* CONTACT · the process layers close into one ring. The ring is drawn in the shared
+   canvas (src/structure.ts); the section's SVG trace is the static fallback and, cloned
+   into the canvas layer, its faint echo. The copy sits in the same right-hand column as
+   the process section so the sculpture never crosses it. */
+.signature #contacto{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:12svh var(--pad);background:none;overflow:visible}
+.signature #contacto .call{grid-column:2;padding-left:1.5vw}
+.signature #contacto small{color:#42526c;font-size:17px}
+.signature #contacto h2{font-size:clamp(44px,4.5vw,92px);line-height:.98;letter-spacing:-.055em;margin:2.4svh 0 5svh}
+.signature #contacto h2 em{display:block}
+.spatial #contacto :is(small,h2){translate:clamp(-2vw,var(--sx,0px),3vw) clamp(-2.4svh,var(--sy,0px),2.4svh)}
+/* Static fallback (no WebGL or reduced motion): the trace in the ring's place. */
+.signature #contacto .trace{position:absolute;right:auto;left:calc(var(--pad) - 2vw);top:50%;width:min(46vw,90svh);translate:0 -50%;opacity:.7;animation:none}
+.journey.enhanced #contacto .trace{visibility:hidden}
+.viewport .echo{position:absolute;left:0;top:0;right:auto;width:0;height:auto;opacity:0;translate:none;transform-origin:0 0;pointer-events:none}
+@media(max-width:930px) and (min-height:521px){
+ .signature #contacto{display:block;min-height:0;padding:34svh var(--pad) 72px}
+ .signature #contacto small{font-size:14px}
+ .signature #contacto h2{font-size:clamp(40px,11vw,64px);margin:10px 0 28px}
+ .signature #contacto h2 em{display:inline}
+ .signature #contacto .trace{left:50%;top:17svh;width:min(88vw,62svh);translate:-50% -50%}
+ .spatial #contacto :is(small,h2){translate:clamp(-.75vw,var(--sx,0px),2vw) clamp(-10px,var(--sy,0px),10px)}
+}

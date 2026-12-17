@@ -1,0 +1,21 @@
+.grip{display:none}
+.enhanced .grip{display:block;position:absolute;right:4%;top:15%;width:43%;height:72%;border-radius:45%;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-tap-highlight-color:transparent}
+.enhanced .grip:active{cursor:grabbing}
+.kinetic .enhanced .stream{visibility:visible;touch-action:pan-y pinch-zoom;cursor:crosshair}
+.kinetic .enhanced .stream svg{visibility:hidden}
+@media(max-width:930px) and (min-height:521px){
+.enhanced .grip{inset:auto 6% 2%;width:88%;height:var(--grip-height,40%)}
+}
+@media(prefers-reduced-motion:no-preference){
+.kinetic nav a{position:relative}
+.kinetic nav a:after{content:'';position:absolute;inset:auto 0 4px;height:1px;background:currentColor;transform-origin:var(--origin,50%) center;transform:scaleX(0);transition:transform .28s}
+.kinetic nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.kinetic .actions .primary{transition:translate .35s cubic-bezier(.18,.82,.25,1.3),background .25s;translate:var(--mx,0) var(--my,0)}
+.kinetic .actions span{transition:transform .34s cubic-bezier(.2,.8,.3,1.4)}
+.kinetic .actions button:hover span{transform:translate(2px,-2px)}
+.kinetic .actions a:hover span{transform:translateY(3px)}
+.kinetic .explanation p:not([hidden]){animation:arrive .35s ease-out}
+.kinetic .headline h1{animation:arrive .56s cubic-bezier(.18,.74,.26,1)}
+@keyframes arrive{from{opacity:.76;transform:translateY(9px)}}
+}
+.kinetic .options button{-webkit-tap-highlight-color:transparent}

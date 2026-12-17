@@ -1,0 +1,2 @@
+# Exploración local
+Comparar Core, Flow y Bloom como tres interpretaciones de la misma marca. Seguir AGENTS.md. Usar Satoshi, luz natural, blanco, cobalto y arte programático. Mostrar exclusivamente asystems, sus cinco servicios, su proceso y una invitación a conversar. Conservar el índice y las tres rutas independientes. Verificar escritorio, teléfono, teclado, movimiento reducido y respaldo sin WebGL. Esperar revisión antes de producción o publicación.

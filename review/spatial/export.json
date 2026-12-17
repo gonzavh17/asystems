@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "intensity": 1.28,
+  "travel": 1.07,
+  "rotation": 2.6,
+  "stiffness": 108,
+  "damping": 22,
+  "sensitivity": 1,
+  "light": 1.15,
+  "type": 3,
+  "float": 1,
+  "deformation": 1,
+  "surface": 1.2,
+  "core": 0.9,
+  "flow": 1.12
+}

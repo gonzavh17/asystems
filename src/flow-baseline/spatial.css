@@ -1,0 +1,70 @@
+.spatial .track{position:absolute;inset:0 0 auto;height:calc(var(--travel) + 100svh);pointer-events:none;z-index:-1}
+.spatial .viewport{margin:0}
+.spatial .track canvas{mask-image:linear-gradient(black var(--safe,100%),transparent calc(var(--safe,100%) + 5svh))}
+.spatial .actions .primary,.spatial .actions span{translate:none;transform:none!important}
+.spatial .options button,.spatial .options button[aria-pressed=true]{transform:none;width:100%;justify-content:flex-start;transition:color .3s}
+.spatial .options button:before{left:0;right:auto;pointer-events:none}
+.spatial .options .service-name{display:block;pointer-events:none;font:inherit;letter-spacing:inherit;transition:transform .42s cubic-bezier(.2,.7,.23,1)}
+.spatial .options button[aria-pressed=true] .service-name{transform:translateX(1em)}
+.spatial .headline h1,.spatial .pitch p,.spatial .service-name,.spatial .explanation p{translate:var(--sx,0px) var(--sy,0px)}
+.spatial .pitch p,.spatial .explanation p{translate:calc(var(--sx,0px)*-.53) calc(var(--sy,0px)*-.53)}
+.spatial .stream{height:30svh;bottom:auto}
+.spatial .catalog{position:relative}
+.spatial .journey.static .track{height:100svh}
+.spatial .journey.static .stream{height:25svh}
+.spatial .hero .stage{max-height:100%}
+.spatial .hero .stage svg{object-fit:contain}
+.spatial .options button:focus-visible{outline-offset:0}
+@media(min-width:931px){
+.spatial #servicios{padding-top:33svh}
+.spatial .options button{min-height:clamp(50px,9.8svh,8vw)}
+.spatial .explanation p{min-height:5.4em}
+.spatial .catalog h2{margin-bottom:2.7svh}
+.spatial .explanation{padding-top:0}
+}
+@media(max-width:930px){
+.spatial .stream{height:27svh}
+.spatial .options button{font-size:min(7.35vw,4.5svh)}
+}
+@media(prefers-reduced-motion:reduce){
+.spatial .service-name,.spatial .options button{transition:none!important}
+}
+.spatial[data-still] .journey *{animation:none!important;transition:none!important}
+@media(max-width:930px) and (max-height:520px) and (orientation:landscape){
+.spatial .hero{padding-top:78px;min-height:490px}
+.spatial .hero .actions{flex-wrap:wrap;gap:6px;margin-top:12px}
+.spatial .hero .pitch p{font-size:15px}
+.spatial .hero h1{font-size:clamp(30px,5vw,44px)}
+.spatial .enhanced .grip{width:40%;top:18%}
+}
+@media(max-width:930px) and (max-height:520px) and (orientation:landscape){
+.spatial .track{height:calc(max(490px,100svh) + var(--travel))}
+}
+/* Selection changes contrast without moving the type under the cursor. */
+.spatial .options button[aria-pressed=true] .service-name{transform:none}
+.spatial .options button:before{left:auto;right:100%;padding-right:.2em}
+.spatial .explanation p:not([hidden]),.spatial .headline h1{animation:none}
+@media(max-width:600px){.spatial .options button:before{font-size:.62em;padding-right:.12em}}
+/* Scene travel is applied to the painted content, never the service buttons. */
+.spatial .catalog h2,.spatial .options button:before,.spatial .service-name{
+ translate:clamp(-2vw,var(--sx,0px),3.5vw) clamp(-2.4svh,var(--sy,0px),2.4svh)
+}
+.spatial .pitch p,.spatial .explanation p{
+ translate:calc(var(--sx,0px)*.79) clamp(-18px,calc(var(--sy,0px)*.75),18px)
+}
+.spatial .viewport{background:radial-gradient(ellipse at calc(var(--light,78%) + var(--sx,0px)*2) calc(63% + var(--sy,0px)*2),#dce8ff,transparent 54%)}
+@media(max-width:930px){
+ .spatial .catalog h2,.spatial .options button:before,.spatial .service-name{translate:clamp(-.75vw,var(--sx,0px),2vw) clamp(-10px,var(--sy,0px),10px)}
+}
+
+/* Soften the ribbon locally beneath the text while leaving the crest saturated. */
+.spatial #servicios::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 22svh,rgba(255,255,255,.65) 32svh,rgba(255,255,255,.76) 44svh,transparent 57svh);
+ mask-image:linear-gradient(to right,black 45%,rgba(0,0,0,.3) 70%,transparent);
+}
+.spatial .catalog h2,.spatial .options button:first-child:not([aria-pressed=true]){color:#414c61}
+.spatial .journey.static .stream{top:19svh;opacity:.4}
+@media(max-width:930px){
+ .spatial #servicios::before{background:linear-gradient(transparent 18svh,rgba(255,255,255,.7) 29svh,rgba(255,255,255,.86) 38svh,transparent 49svh);mask-image:none}
+}

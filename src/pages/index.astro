@@ -1,0 +1,57 @@
+---
+import '../style.css'
+import Trace from '../Trace.astro'
+import Art from '../Art.astro'
+import {concepts,email,services,processSteps} from '../content'
+import '../signature.css'
+import '../interactions.css'
+import '../spatial.css'
+import '../structure.css'
+import '../ring.css'
+const id='core'
+const [title,accent]=concepts.core
+---
+<html lang="es-AR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="asystems es un estudio argentino de desarrollo web y software a medida. Diseñamos sitios web, tiendas online, software a medida y automatizaciones para que tu negocio crezca."/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<title>asystems · Diseño web y software a medida</title></head>
+<body class="signature kinetic spatial" id="inicio">
+<header><a href="/" aria-label="asystems, inicio"><b>asystems</b></a>
+<nav id="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
+<button class="open top">Hablemos de tu proyecto ↗</button>
+<button id="toggle" aria-controls="links" aria-expanded="false">Menú <i></i></button></header>
+<main><div class="journey"><div class="track"><div class="viewport" aria-hidden="true"><div class="shade"></div></div></div>
+<section class="hero">
+<div class="stage" aria-hidden="true"><Art id={id}/></div>
+<div class="offer"><div class="headline">
+<h1>{title} <em>{accent}</em></h1></div>
+<div class="pitch"><p>Diseñamos y desarrollamos sitios web, software a medida y automatizaciones para que tu negocio crezca.</p>
+<div class="actions"><button class="open primary">Hablemos de tu proyecto <span>↗</span></button><a href="#servicios">Explorar servicios <span>↓</span></a></div></div>
+</div><button class="grip" aria-label="Mover la escultura" title="Arrastrá para girar"></button></section>
+<section id="servicios" aria-label="Servicios">
+<div class="stream" aria-hidden="true"><Art id="flow"/></div>
+<div class="catalog">
+<div><h2>Servicios</h2>
+<div class="options">{services.map(([name],i)=><button aria-pressed={i===0?'true':'false'} aria-controls={'desc'+i}><span class="service-name">{i===3?'Automatización':name}</span></button>)}</div></div>
+<div class="explanation"><div aria-live="polite">{services.map(([,desc],i)=><p id={'desc'+i} hidden={i!==0}>{desc}</p>)}</div>
+<button class="open">Hablemos de tu proyecto ↗</button></div>
+</div>
+</section>
+<section id="proceso" aria-labelledby="proceso-title">
+<div class="monolith" aria-hidden="true"><Art id="monolith"/></div>
+<div class="forge-hit" aria-hidden="true"></div>
+<div class="method">
+<small>Cómo trabajamos</small>
+<h2 id="proceso-title">De la primera charla <em>al lanzamiento.</em></h2>
+<ol class="stages">{processSteps.map(([name],i)=><li>
+<h3><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'step'+i}><span class="num">0{i+1}</span><span class="name">{name}</span></button></h3></li>)}</ol>
+<div class="notes" aria-live="polite">{processSteps.map(([name,desc],i)=><p id={'step'+i} hidden={i!==0}><span class="label" aria-hidden="true"><span class="num">0{i+1}</span>{name}</span>{desc}</p>)}</div>
+</div>
+</section>
+<section id="contacto" aria-labelledby="contacto-title"><Trace id={id}/><div class="call"><small>Contacto</small><h2 id="contacto-title">Construyamos algo <em>juntos.</em></h2><button class="open primary">Hablemos de tu proyecto <span>↗</span></button></div></section></div>
+</main>
+<footer><a href="/"><b>asystems</b></a><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-labelledby="title"><button aria-label="Cerrar" id="close">×</button><h3 id="title">Contanos tu idea</h3><label>Personalizá tu consulta<textarea rows="5">Hola, asystems. Me dedico a … y quiero mejorar … ¿Podemos conversar sobre mi proyecto?</textarea></label>
+<button id="copy" class="primary">Copiar consulta</button>{email&&<a id="mail" href={'mailto:'+email}>Abrir correo ↗</a>}<aside role="status">Podés pegar el texto en tu respuesta al correo que recibiste.</aside></dialog>
+<script src="../signature.ts"></script>
+</body></html>

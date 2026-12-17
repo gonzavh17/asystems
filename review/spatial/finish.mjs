@@ -1,0 +1,30 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+const p=await b.newPage({viewport:{width:844,height:390},hasTouch:true})
+await p.goto('http://localhost:4321/#servicios')
+await p.waitForSelector('.enhanced')
+await p.waitForTimeout(700)
+await p.screenshot({path:'review/spatial/landscape.png'})
+await p.goto('http://localhost:4322/studio/?panel')
+await p.locator('#spatial-dev summary').click()
+const slider=p.locator('#spatial-dev input[type=range]').nth(1)
+assert.equal(await slider.inputValue(),'0.72')
+await p.locator('#spatial-dev select').selectOption('Immersive')
+assert.equal(await slider.inputValue(),'1.07')
+await p.close()
+const size={width:1152,height:720}
+const videoPage=await b.newPage({viewport:size,recordVideo:{dir:'review/spatial',size}})
+await videoPage.goto('http://localhost:4321/?panel')
+await videoPage.waitForSelector('.enhanced')
+for(const part of [0,1]){
+ if(part)await videoPage.locator('.actions a').click()
+ await videoPage.waitForTimeout(950)
+ await videoPage.mouse.move(1040,140,{steps:15})
+ await videoPage.mouse.move(120,550,{steps:26})
+ await videoPage.mouse.move(960,280,{steps:22})
+ await videoPage.waitForTimeout(600)
+}
+const v=videoPage.video()
+await videoPage.close();await v.saveAs('review/spatial/camera.webm');await v.delete()
+await b.close()

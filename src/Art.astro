@@ -1,0 +1,101 @@
+---
+import {motion} from './motion'
+const {id}=Astro.props
+// Static Structure: the same layer table as the WebGL scene, projected here at build time.
+const monolith=id==='monolith'?(()=>{
+ const S=motion.structure,scale=182
+ const thick=S.layers.map(l=>l[3])
+ let top=(thick.reduce((a,b)=>a+2*b,0)+4*S.gap)/2
+ const {pitch,yaw}=S.pose
+ const project=(x:number,y:number,z:number,turn:number)=>{
+  const c=Math.cos(turn),n=Math.sin(turn)
+  const rx=x*c+z*n,rz=-x*n+z*c
+  return [rx*scale,-(y*Math.cos(pitch)-rz*Math.sin(pitch))*scale,y*Math.sin(pitch)+rz*Math.cos(pitch)]
+ }
+ const outline=(w:number,d:number,r:number)=>{
+  const pts:number[][]=[]
+  for(const [cx,cz,a0] of [[w-r,d-r,0],[-(w-r),d-r,90],[-(w-r),-(d-r),180],[w-r,-(d-r),270]])
+   for(let i=0;i<=6;i++){const a=(a0+i*15)*Math.PI/180;pts.push([cx+r*Math.cos(a),cz+r*Math.sin(a)])}
+  return pts
+ }
+ const hull=(points:number[][])=>{
+  const p=[...points].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cross=(o:number[],a:number[],b:number[])=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
+  const lo:number[][]=[],hi:number[][]=[]
+  for(const q of p){while(lo.length>1&&cross(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+  for(const q of p.reverse()){while(hi.length>1&&cross(hi[hi.length-2],hi[hi.length-1],q)<=0)hi.pop();hi.push(q)}
+  return lo.slice(0,-1).concat(hi.slice(0,-1))
+ }
+ const path=(pts:number[][])=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'
+ const slabs=S.layers.map(([kind,w,d,t],k)=>{
+  const y=top-t;top-=2*t+S.gap
+  const turn=yaw+(k-2)*S.fan,ring=outline(w,d,.2)
+  const at=(h:number,f=1)=>ring.map(([x,z])=>project(x*f,y+h,z*f,turn))
+  const upper=at(t),lower=at(-t),ringMid=at(0)
+  // Start at the deepest point so the visible front arc is one continuous run.
+  const back=ringMid.reduce((m,p,i)=>p[2]<ringMid[m][2]?i:m,0)
+  const waist=ringMid.slice(back).concat(ringMid.slice(0,back))
+  return {k,kind,body:path(hull(upper.concat(lower))),top:path(upper),core:path(at(0,.7)),
+   waist:'M'+waist.filter(p=>p[2]>-.02).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}
+ })
+ return {slabs:slabs.reverse(),floor:(top-.45)}
+})():undefined
+const paints={
+china:['#a0b3ce','#eaf2ff','#fff','#fff','#ecf1fa','#c8d6ed','#93abd8','#f4fbff'],
+rim:['#8095b4','#fff','#8cafff','#213b90','#effaff','#fff','#6784b1'],
+glass:['#244381','#f9ffff','#729dfd','#eafaff','#5479ea','#1037dd','#fbffff','#8ca5cd'],
+petal:['#718dd9','#b3cdff','#f5f9ff','#fff','#fff','#e0e9fc','#94afe7'],
+ribbon:['#95bdff','#fff','#adceff','#3660ff','#152ee7','#597cff','#d9ecff','#fff','#749fff']
+}
+---
+<svg class="art" aria-hidden="true" viewBox={id==='flow'?'0 0 1440 560':id==='monolith'?'-260 -300 520 600':'-350 -350 700 700'} fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+{Object.entries(paints).map(([name,colors])=><linearGradient id={name} x2="100%" y2={name==='petal'?'22%':'0%'}>{colors.map((color,i)=><stop offset={i/(colors.length-1)} stop-color={color}/>)}</linearGradient>)}
+<radialGradient id="ball" cx=".32" cy=".22" r=".8"><stop stop-color="#e3faff"/><stop offset=".16" stop-color="#779aff"/><stop offset=".38" stop-color="#304ffe"/><stop offset=".8" stop-color="#0518ba"/><stop offset=".94" stop-color="#274fff"/><stop offset="1" stop-color="#9fdcff"/></radialGradient>
+{monolith&&<>
+<linearGradient id="slab-side" x2="1" y2=".3"><stop stop-color="#c3cfe3"/><stop offset=".45" stop-color="#f7f9fc"/><stop offset="1" stop-color="#d5ddea"/></linearGradient>
+<linearGradient id="slab-top" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6ecf5"/></linearGradient>
+<linearGradient id="glass-side" x2="1" y2=".2"><stop stop-color="#9fb4dc" stop-opacity=".75"/><stop offset=".5" stop-color="#eef4ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9c9e8" stop-opacity=".8"/></linearGradient>
+<linearGradient id="sheet" x2="1" y2="1"><stop stop-color="#5a7dff"/><stop offset=".55" stop-color="#304ffe"/><stop offset="1" stop-color="#0b1fb8"/></linearGradient>
+<radialGradient id="pool"><stop stop-color="#5f7bbb" stop-opacity=".38"/><stop offset="1" stop-color="#5f7bbb" stop-opacity="0"/></radialGradient>
+</>}
+<radialGradient id="in"><stop stop-color="#0918a7"/><stop offset=".58" stop-color="#426cff"/><stop offset=".86" stop-color="#c1d9ff"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#5577d4" stop-opacity=".35"/></linearGradient>
+</defs>
+{id==='core'&&<g transform="rotate(29)">
+{[1,-1].map(n=><g>
+{n===-1&&<g><circle r="133" fill="url(#ball)"/><path d="M-121 22Q-92 143 25 128Q-88 120 -121 22" fill="#bdfaff"/><ellipse cx="-54" cy="-84" rx="53" ry="11" transform="rotate(-28 -54 -84)" fill="#fff" opacity=".72"/></g>}
+<g class={n===1?'lower':'upper'}>
+<g transform={'scale(1 '+n+')'}>
+<path d="M-247 106 C-247 316 247 316 247 106Z" fill="url(#china)" stroke="white"/>
+<path d="M-247 106 C-247 316 247 316 247 106Z" fill="url(#shade)" opacity=".35"/>
+<ellipse cy="106" rx="247" ry="81" fill="url(#rim)" stroke="white" stroke-width="2"/>
+<ellipse cy="103" rx="233" ry="75" fill="url(#in)"/>
+{[0,1,2].map(i=><g transform={'translate(0 '+(86-i*15)+')'}>
+<path d="M-226 0a226 73 0 0 0 452 0v9a226 73 0 0 1-452 0Z" fill="url(#glass)" stroke="#fff" stroke-width="1.4"/>
+<ellipse rx="226" ry="73" stroke="url(#rim)" stroke-width="4"/>
+</g>)}
+{n===-1&&<path d="M-247 106 C-247 316 247 316 247 106 Q0 242 -247 106" fill="url(#china)"/>}
+</g></g></g>)}
+</g>}
+{monolith&&<g>
+<ellipse cy={-monolith.floor*182*.95+40} rx="230" ry="60" fill="url(#pool)"/>
+{monolith.slabs.map(slab=><g class="slab" data-layer={slab.k}>
+<path d={slab.body} fill={slab.kind?'url(#glass-side)':'url(#slab-side)'} stroke="#fff" stroke-width="1.2"/>
+{slab.kind===1&&<path d={slab.core} fill="url(#sheet)" opacity=".85"/>}
+<path d={slab.top} fill={slab.kind?'#f2f6ff':'url(#slab-top)'} fill-opacity={slab.kind?.72:1} stroke="#fff" stroke-width="1.5"/>
+{slab.kind===0&&<path d={slab.waist} stroke="#304ffe" stroke-width="3" stroke-linecap="round"/>}
+</g>)}
+</g>}
+{id==='bloom'&&<g>
+{Array.from({length:16},(_,i)=><g transform={'rotate('+i*22.5+')'}><g class="leaf" style={'--turn:'+(22+i%4*7)+'deg'}>
+<path d="M0 0C-32 -89 -158 -241 -43 -308C78 -376 130 -164 0 0Z" fill="url(#petal)" stroke="white" stroke-width="2"/>
+<path d="M0 0Q74 -213 -43 -308C78 -376 130 -164 0 0" fill="url(#shade)" opacity=".8"/>
+<path d="M0 0Q73 -211 -43 -308" stroke="white" stroke-width="2"/>
+</g></g>)}
+<circle r="69" fill="url(#ball)"/></g>}
+{id==='flow'&&<g class="sweep">
+{Array.from({length:121},(_,i)=>{
+const t=i/120
+return <path d={`M-90 ${250+t*200} C300 ${660-t*250} 605 ${-135+t*350} 810 ${146+t*110} S${575+t*160} ${594-t*150} ${710+t*130} ${310-t*88} S1230 ${-70+t*365} 1540 ${150+t*250}`} stroke={`hsl(${223+12*t} 100% ${[83,99,86,65,54,64,80,95,87][Math.floor(t*8)] + (t*8%1)*(([83,99,86,65,54,64,80,95,87][Math.floor(t*8)+1]??87)-[83,99,86,65,54,64,80,95,87][Math.floor(t*8)])}%)`} stroke-width="3" />
+})}</g>}
+</svg>

@@ -1,0 +1,7 @@
+---
+import '../style.css'
+import {concepts} from '../content'
+import Art from '../Art.astro'
+---
+<html lang="es-AR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>asystems · Estudios</title></head>
+<body class="index"><header><b>asystems</b>Direcciones creativas</header><main>{['Core','Flow','Bloom'].map(name=><a href={'/'+name.toLowerCase()+'/'}><Art id={name.toLowerCase()}/><strong>{name} ↗</strong><label>{concepts[name.toLowerCase() as keyof typeof concepts][2]}</label></a>)}</main></body></html>
